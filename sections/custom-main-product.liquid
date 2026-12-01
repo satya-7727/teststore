@@ -1,0 +1,334 @@
+{{ 'custom-css.css' | asset_url | stylesheet_tag }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="{{ 'custom-js.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign form_id = 'sv-form-' | append: section.id
+  assign short_desc = product.metafields.custom.short_description.value | default: section.settings.fallback_short_desc
+
+  comment
+    RATINGS: uses the reviews-app metafields if present (reviews.rating / reviews.rating_count),
+    otherwise falls back to your own metafields custom.rating (Decimal) / custom.rating_count (Integer).
+  endcomment
+  assign rating_value = product.metafields.reviews.rating.value.rating | default: product.metafields.custom.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.custom.rating_count.value
+  assign pct = 0
+  if rating_value != blank
+    assign pct = rating_value | times: 100.0 | divided_by: 5
+  endif
+-%}
+
+<div class="sv sv-pdp" data-sv-product data-handle="{{ product.handle }}" data-section-id="{{ section.id }}" data-add="{{ section.settings.atc_label | escape }}" data-sold="{{ section.settings.sold_out_text | escape }}">
+  <div class="sv-container">
+
+    {%- if section.settings.show_breadcrumb -%}
+      <nav class="sv-crumbs" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a><span>/</span>
+        {%- if collection != blank -%}
+          <a href="{{ collection.url }}">{{ collection.title }}</a><span>/</span>
+        {%- endif -%}
+        <span>{{ product.title }}</span>
+      </nav>
+    {%- endif -%}
+
+    <div class="sv-pdp__grid">
+
+      {%- comment -%} ============ GALLERY (every image/video uploaded to the product shows here) ============ {%- endcomment -%}
+      <div class="sv-gallery" data-sv-gallery>
+        {%- for media in product.media -%}
+          <figure class="sv-gallery__item" data-media-id="{{ media.id }}">
+            {%- if media.media_type == 'image' -%}
+              {%- assign img_loading = 'lazy' -%}
+              {%- if forloop.first %}{% assign img_loading = 'eager' %}{% endif -%}
+              {{ media | image_url: width: 1400 | image_tag:
+                  widths: '500, 800, 1100, 1400',
+                  sizes: '(min-width: 990px) 55vw, 100vw',
+                  loading: img_loading,
+                  alt: media.alt | escape }}
+              <button type="button" class="sv-zoom" data-zoom="{{ media | image_url: width: 2400 }}" aria-label="Zoom image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+              </button>
+            {%- else -%}
+              {{ media | media_tag: image_size: '1400x' }}
+            {%- endif -%}
+          </figure>
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} ============ INFO ============ {%- endcomment -%}
+      <div class="sv-info">
+        <div class="sv-info__top">
+          <h1 class="sv-title">{{ product.title }}</h1>
+          <button type="button" class="sv-share" data-share data-title="{{ product.title | escape }}" aria-label="Share">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+          </button>
+        </div>
+
+        {%- if rating_value != blank -%}
+          <div class="sv-rating">
+            <span class="sv-stars" style="--p:{{ pct }}%" role="img" aria-label="{{ rating_value }} out of 5"></span>
+            <span>{{ rating_value }}</span>
+            {%- if rating_count != blank -%}<a href="#sv-reviews">{{ rating_count }} reviews</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="sv-price" data-sv-price-wrap>
+          <span class="sv-price__now" data-price>{{ current.price | money_without_trailing_zeros }}</span>
+          <s class="sv-price__was" data-compare {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ current.compare_at_price | money_without_trailing_zeros }}</s>
+          <span class="sv-price__off" data-off {% unless current.compare_at_price > current.price %}hidden{% endunless %}>
+            {%- if current.compare_at_price > current.price -%}
+              {{- current.compare_at_price | minus: current.price | times: 100.0 | divided_by: current.compare_at_price | round }}% off
+            {%- endif -%}
+          </span>
+        </div>
+        {%- if cart.taxes_included or shop.taxes_included -%}
+          <p class="sv-tax">Inclusive of all taxes</p>
+        {%- endif -%}
+
+        {%- if short_desc != blank -%}<p class="sv-short">{{ short_desc }}</p>{%- endif -%}
+
+        {%- comment -%} Variant data for JS (no hard-coded values) {%- endcomment -%}
+        <script type="application/json" data-sv-variants>
+          [{%- for v in product.variants -%}
+            {"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available | json }},
+             "price":{{ v.price | money_without_trailing_zeros | json }},
+             "compare":{{ v.compare_at_price | money_without_trailing_zeros | json }},
+             "off":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round }}{% else %}0{% endif %},
+             "media":{{ v.featured_media.id | default: 0 }}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}]
+        </script>
+
+        {%- form 'product', product, id: form_id, class: 'sv-form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+
+          {%- comment -%}
+            Options only render when the product has real options (Colour, Size...).
+            Add them in Shopify Admin > Product > Variants > "Add options like size or color".
+          {%- endcomment -%}
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              {%- liquid
+                assign oname = option.name | downcase
+                assign is_color = false
+                if oname == 'colour' or oname == 'color'
+                  assign is_color = true
+                endif
+                assign is_size = false
+                if oname contains 'size'
+                  assign is_size = true
+                endif
+              -%}
+              <fieldset class="sv-option" data-option>
+                <div class="sv-option__head">
+                  <legend class="sv-label">{{ option.name }}</legend>
+                  {%- if is_size and section.settings.size_guide_url != blank -%}
+                    <a href="{{ section.settings.size_guide_url }}">{{ section.settings.size_guide_label }}</a>
+                  {%- endif -%}
+                </div>
+                <div class="sv-option__values">
+                  {%- for value in option.values -%}
+                    {%- assign vname = value | append: '' -%}
+                    {%- assign input_id = form_id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                    <input type="radio" id="{{ input_id }}" name="{{ option.name | escape }}" value="{{ vname | escape }}" {% if option.selected_value == vname %}checked{% endif %}>
+                    {%- if is_color -%}
+                      {%- comment -%}
+                        Colour source order: 1) Shopify native swatch image, 2) Shopify native swatch colour,
+                        3) fallback by name (gold / silver / rose gold / any CSS colour name).
+                      {%- endcomment -%}
+                      {%- assign swatch_bg = value.swatch.color -%}
+                      {%- assign swatch_img = value.swatch.image -%}
+                      {%- if swatch_bg == blank and swatch_img == blank -%}
+                        {%- assign lc = vname | downcase -%}
+                        {%- case lc -%}
+                          {%- when 'gold' -%}{%- assign swatch_bg = '#e3c88a' -%}
+                          {%- when 'silver' -%}{%- assign swatch_bg = '#c9ccd1' -%}
+                          {%- when 'rose gold' -%}{%- assign swatch_bg = '#e0b4a8' -%}
+                          {%- else -%}{%- assign swatch_bg = lc -%}
+                        {%- endcase -%}
+                      {%- endif -%}
+                      <label class="sv-swatch" for="{{ input_id }}" title="{{ vname | escape }}"
+                        style="{% if swatch_img != blank %}background-image:url({{ swatch_img | image_url: width: 80 }});background-size:cover;{% else %}background:{{ swatch_bg }};{% endif %}">
+                        <span class="visually-hidden">{{ vname }}</span>
+                      </label>
+                    {%- else -%}
+                      <label class="sv-pill" for="{{ input_id }}">{{ vname }}</label>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <p class="sv-stock{% unless current.available %} is-out{% endunless %}" data-stock>
+            <i></i><span data-stock-text>
+              {%- if current.available -%}{{ section.settings.in_stock_text }}{%- else -%}{{ section.settings.sold_out_text }}{%- endif -%}
+            </span>
+          </p>
+
+          <div class="sv-actions" data-atc-anchor>
+            <div class="sv-buyrow">
+              <div class="sv-qty">
+                <button type="button" data-qty="-1" aria-label="Decrease quantity">−</button>
+                <input type="number" name="quantity" value="1" min="1" aria-label="Quantity" data-qty-input>
+                <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="submit" name="add" class="sv-btn sv-btn--dark" data-atc {% unless current.available %}disabled{% endunless %}>
+                <span data-atc-label>{% if current.available %}{{ section.settings.atc_label }}{% else %}{{ section.settings.sold_out_text }}{% endif %}</span>
+              </button>
+            </div>
+
+            {%- if section.settings.show_buy_now -%}
+              {%- comment -%} name="checkout" makes Shopify add the item and go straight to checkout {%- endcomment -%}
+              <button type="submit" name="checkout" class="sv-btn sv-btn--buy" data-buy {% unless current.available %}disabled{% endunless %}>
+                <span>{{ section.settings.buy_now_label }}</span>
+              </button>
+            {%- endif -%}
+          </div>
+        {%- endform -%}
+
+        {%- comment -%} Trust badges: add/remove/reorder in theme editor {%- endcomment -%}
+        {%- assign trust_blocks = section.blocks | where: 'type', 'trust' -%}
+        {%- if trust_blocks.size > 0 -%}
+          <div class="sv-trust" style="grid-template-columns:repeat({{ trust_blocks.size | at_most: 4 }},1fr)">
+            {%- for block in trust_blocks -%}
+              <div {{ block.shopify_attributes }}>
+                {%- case block.settings.icon -%}
+                  {%- when 'truck' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h11v10H2zM13 9h5l4 4v3h-9M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                  {%- when 'exchange' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>
+                  {%- when 'shield' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 9.5"/></svg>
+                  {%- when 'gift' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-3 0-5-4-2-4s2 4 2 4zm0 0c3 0 5-4 2-4s-2 4-2 4z"/></svg>
+                  {%- else -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                {%- endcase -%}
+                {{ block.settings.text }}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+          <div class="sv-pay-row">
+            <p class="sv-label">{{ section.settings.payment_heading }}</p>
+            <ul role="list">
+              {%- for type in shop.enabled_payment_types -%}
+                <li>{{ type | payment_type_svg_tag: class: 'sv-pay' }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%}
+          WORN TOGETHER — driven by a product-list metafield:
+          Settings > Custom data > Products > Add definition
+          Namespace and key: custom.worn_together | Type: Product (list)
+          Then open a product and pick the products to show.
+        {%- endcomment -%}
+        {%- assign together = product.metafields.custom.worn_together.value -%}
+        {%- if together != blank -%}
+          <div class="sv-together" data-carousel>
+            <div class="sv-together__head">
+              <p class="sv-label">{{ section.settings.together_heading }}</p>
+              {%- if together.size > 1 -%}
+                <div class="sv-arrows">
+                  <button type="button" class="sv-arrow" data-scroll="-1" aria-label="Previous">‹</button>
+                  <button type="button" class="sv-arrow" data-scroll="1" aria-label="Next">›</button>
+                </div>
+              {%- endif -%}
+            </div>
+            <div class="sv-together__track" data-track>
+              {%- for p in together -%}
+                <div class="sv-together__item">
+                  <a href="{{ p.url }}">{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title | escape }}</a>
+                  <div><a href="{{ p.url }}">{{ p.title }}</a><small>{{ p.price | money_without_trailing_zeros }}</small></div>
+                  {%- if p.variants.size == 1 and p.available -%}
+                    <button type="button" class="sv-plus" data-quick-add="{{ p.selected_or_first_available_variant.id }}" aria-label="Add {{ p.title | escape }} to cart">+</button>
+                  {%- else -%}
+                    <a class="sv-plus" href="{{ p.url }}" style="display:grid;place-items:center" aria-label="View {{ p.title | escape }}">+</a>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} ============ STICKY ADD TO CART ============ {%- endcomment -%}
+  {%- if section.settings.show_sticky -%}
+    <div class="sv-sticky" data-sticky aria-hidden="true">
+      <div class="sv-sticky__in">
+        {{ product.featured_image | image_url: width: 80 | image_tag: alt: '' }}
+        <span class="sv-sticky__title">{{ product.title }}</span>
+        <span class="sv-price__now" data-price-sticky>{{ current.price | money_without_trailing_zeros }}</span>
+        <s class="sv-price__was" data-compare-sticky {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ current.compare_at_price | money_without_trailing_zeros }}</s>
+        <button type="button" class="sv-btn sv-btn--dark" data-sticky-atc {% unless current.available %}disabled{% endunless %}>
+          <span data-sticky-label>{% if current.available %}{{ section.settings.atc_label }}{% else %}{{ section.settings.sold_out_text }}{% endif %}</span>
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Custom Main Product",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky add-to-cart bar", "default": true },
+
+    { "type": "header", "content": "Text" },
+    { "type": "textarea", "id": "fallback_short_desc", "label": "Fallback short description", "info": "Used when the product has no 'custom.short_description' metafield." },
+    { "type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add to cart" },
+    { "type": "text", "id": "sold_out_text", "label": "Sold out label", "default": "Sold out" },
+    { "type": "text", "id": "in_stock_text", "label": "In-stock message", "default": "In stock · Ready to be shipped" },
+
+    { "type": "header", "content": "Size guide" },
+    { "type": "url", "id": "size_guide_url", "label": "Size guide link", "info": "'Find my size' only shows when this is filled and the product has an option with 'size' in its name." },
+    { "type": "text", "id": "size_guide_label", "label": "Size guide label", "default": "Find my size" },
+
+    { "type": "header", "content": "Checkout & payments" },
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy now button", "default": true },
+    { "type": "text", "id": "buy_now_label", "label": "Buy now label", "default": "Buy now" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "text", "id": "payment_heading", "label": "Payment heading", "default": "We accept" },
+
+    { "type": "header", "content": "Worn together" },
+    { "type": "text", "id": "together_heading", "label": "Heading", "default": "Worn together" }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust badge",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "exchange", "label": "Exchange" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "check", "label": "Check" }
+          ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Ships in 24hrs" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Main Product",
+      "blocks": [
+        { "type": "trust", "settings": { "icon": "truck", "text": "Ships in 24hrs" } },
+        { "type": "trust", "settings": { "icon": "exchange", "text": "7-day exchange" } },
+        { "type": "trust", "settings": { "icon": "shield", "text": "Anti-tarnish" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
