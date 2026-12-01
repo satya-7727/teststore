@@ -166,10 +166,31 @@
     if (st) st.dataset.inStock = st.textContent.trim();
 
     function currentVariant() {
-      const selected = fieldsets.map((f) => ($('input:checked', f) || {}).value);
-      if (!fieldsets.length) return variants[0];
-      return variants.find((v) => v.options.every((o, i) => o === selected[i]));
-    }
+  if (!fieldsets.length) {
+    return variants.find(
+      (v) => String(v.id) === String(idInput.value)
+    );
+  }
+
+  const selected = fieldsets.map((f) => {
+    return $('input:checked', f)?.value;
+  });
+
+  if (selected.some((value) => value === undefined)) {
+    return null;
+  }
+
+  return variants.find((v) =>
+    v.options.length === selected.length &&
+    v.options.every((option, index) => option === selected[index])
+  );
+}
+// Initialize selected variant on page load
+const initialVariant = currentVariant();
+
+if (initialVariant) {
+  applyVariant(initialVariant, false);
+}
 
     form.addEventListener('change', (e) => {
       if (e.target.closest('[data-option]')) applyVariant(currentVariant(), true);
