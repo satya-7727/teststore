@@ -1,0 +1,129 @@
+{%- liquid
+  assign desktop_img = section.settings.desktop_image
+  assign mobile_img = section.settings.mobile_image | default: desktop_img
+-%}
+
+<section
+  id="PdpCraftBanner-{{ section.id }}"
+  class="pdp-craft-section"
+  aria-label="{{ section.settings.heading | default: 'Craft feature' | escape }}"
+>
+  <div class="pdp-craft-hero">
+    {%- if desktop_img != blank -%}
+      <picture class="pdp-craft-picture">
+        {%- if section.settings.mobile_image != blank -%}
+          <source
+            media="(max-width: 767px)"
+            srcset="{{ mobile_img | image_url: width: 600 }} 600w, {{ mobile_img | image_url: width: 900 }} 900w"
+            sizes="100vw"
+          >
+        {%- endif -%}
+        <img
+          src="{{ desktop_img | image_url: width: 1600 }}"
+          srcset="
+            {{ desktop_img | image_url: width: 750 }} 750w,
+            {{ desktop_img | image_url: width: 1200 }} 1200w,
+            {{ desktop_img | image_url: width: 1600 }} 1600w,
+            {{ desktop_img | image_url: width: 2000 }} 2000w
+          "
+          sizes="100vw"
+          alt="{{ desktop_img.alt | default: section.settings.heading | escape }}"
+          class="pdp-craft-img"
+          loading="lazy"
+          width="{{ desktop_img.width }}"
+          height="{{ desktop_img.height }}"
+        >
+      </picture>
+    {%- else -%}
+      <div class="pdp-craft-placeholder">
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'pdp-craft-placeholder-svg' }}
+      </div>
+    {%- endif -%}
+
+    <div class="pdp-craft-overlay" aria-hidden="true"></div>
+
+    <div class="pdp-craft-content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="pdp-craft-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pdp-craft-heading">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="pdp-craft-usp-bar" role="region" aria-label="Highlights">
+      <ul class="pdp-craft-usp-list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.text != blank -%}
+            <li class="pdp-craft-usp-item" {{ block.shopify_attributes }}>
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "PDP Craft Banner",
+  "tag": "div",
+  "class": "section-pdp-craft-banner",
+  "templates": ["product"],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop / default image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image (optional)",
+      "info": "Defaults to the main image if left empty."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "THE CRAFT"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Cut, engraved and finished\nby one pair of hands."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "usp_item",
+      "name": "Highlight item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "PRIVATE OFFERS"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP Craft Banner",
+      "blocks": [
+        { "type": "usp_item", "settings": { "text": "PRIVATE OFFERS" } },
+        { "type": "usp_item", "settings": { "text": "FREE INSURED SHIPPING" } },
+        { "type": "usp_item", "settings": { "text": "7-DAY EXCHANGE" } },
+        { "type": "usp_item", "settings": { "text": "SET OF THREE FROM ₹899" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
