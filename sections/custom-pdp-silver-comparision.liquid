@@ -1,0 +1,368 @@
+{%- liquid
+  assign first_block = section.blocks.first
+-%}
+
+<section
+  id="PdpSilverCompare-{{ section.id }}"
+  class="pdp-sc-section"
+  data-silver-compare
+  aria-label="{{ section.settings.heading | strip_html | escape | default: 'Silver comparison' }}"
+>
+  <div class="pdp-sc-inner">
+    <div class="pdp-sc-content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="pdp-sc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pdp-sc-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="pdp-sc-description">{{ section.settings.description | newline_to_br }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="pdp-sc-switcher" role="tablist" aria-label="Look selector">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign is_active = false
+              if forloop.first
+                assign is_active = true
+              endif
+              assign thumb_img = block.settings.thumb_image | default: block.settings.after_image | default: block.settings.before_image
+              assign bare_img = block.settings.before_image
+              assign silver_img = block.settings.after_image
+            -%}
+            <button
+              type="button"
+              role="tab"
+              aria-selected="{{ is_active }}"
+              class="pdp-sc-tab{% if is_active %} is-active{% endif %}"
+              data-sc-tab
+              data-before-src="{% if bare_img != blank %}{{ bare_img | image_url: width: 1600 }}{% endif %}"
+              data-before-srcset="{% if bare_img != blank %}{{ bare_img | image_url: width: 750 }} 750w, {{ bare_img | image_url: width: 1200 }} 1200w, {{ bare_img | image_url: width: 1600 }} 1600w{% endif %}"
+              data-before-alt="{{ bare_img.alt | default: block.settings.label | append: ' without silver' | escape }}"
+              data-after-src="{% if silver_img != blank %}{{ silver_img | image_url: width: 1600 }}{% endif %}"
+              data-after-srcset="{% if silver_img != blank %}{{ silver_img | image_url: width: 750 }} 750w, {{ silver_img | image_url: width: 1200 }} 1200w, {{ silver_img | image_url: width: 1600 }} 1600w{% endif %}"
+              data-after-alt="{{ silver_img.alt | default: block.settings.label | append: ' in silver' | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="pdp-sc-thumb-wrap">
+                {%- if thumb_img != blank -%}
+                  <img
+                    src="{{ thumb_img | image_url: width: 180 }}"
+                    alt="{{ block.settings.label | escape }}"
+                    class="pdp-sc-thumb-img"
+                    loading="lazy"
+                    width="90"
+                    height="108"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'pdp-sc-thumb-placeholder' }}
+                {%- endif -%}
+              </span>
+              {%- if block.settings.label != blank -%}
+                <span class="pdp-sc-tab-label">{{ block.settings.label | escape }}</span>
+              {%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-sc-stage-wrap">
+      {%- liquid
+        assign init_before = nil
+        assign init_after = nil
+        if first_block != nil
+          assign init_before = first_block.settings.before_image
+          assign init_after = first_block.settings.after_image
+        endif
+        assign start_pos = section.settings.initial_position | default: 50
+      -%}
+
+      <div
+        class="pdp-sc-stage"
+        style="--sc-pos: {{ start_pos }}%;"
+        data-sc-stage
+      >
+        {%- comment -%} Base layer: "In silver" (right / full image) {%- endcomment -%}
+        <div class="pdp-sc-layer pdp-sc-layer--after">
+          {%- if init_after != blank -%}
+            <img
+              src="{{ init_after | image_url: width: 1600 }}"
+              srcset="
+                {{ init_after | image_url: width: 750 }} 750w,
+                {{ init_after | image_url: width: 1200 }} 1200w,
+                {{ init_after | image_url: width: 1600 }} 1600w
+              "
+              sizes="(max-width: 989px) 100vw, 62vw"
+              alt="{{ init_after.alt | default: 'Worn in silver' | escape }}"
+              class="pdp-sc-photo"
+              loading="lazy"
+              width="{{ init_after.width }}"
+              height="{{ init_after.height }}"
+              data-sc-after-img
+            >
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'pdp-sc-photo pdp-sc-placeholder' }}
+          {%- endif -%}
+          <span class="pdp-sc-badge pdp-sc-badge--after">{{ section.settings.after_label | default: 'In silver' | escape }}</span>
+        </div>
+
+        {%- comment -%} Clipped layer: "Bare" (left side clipped to slider position) {%- endcomment -%}
+        <div class="pdp-sc-layer pdp-sc-layer--before" data-sc-before-layer>
+          {%- if init_before != blank -%}
+            <img
+              src="{{ init_before | image_url: width: 1600 }}"
+              srcset="
+                {{ init_before | image_url: width: 750 }} 750w,
+                {{ init_before | image_url: width: 1200 }} 1200w,
+                {{ init_before | image_url: width: 1600 }} 1600w
+              "
+              sizes="(max-width: 989px) 100vw, 62vw"
+              alt="{{ init_before.alt | default: 'Bare without silver' | escape }}"
+              class="pdp-sc-photo"
+              loading="lazy"
+              width="{{ init_before.width }}"
+              height="{{ init_before.height }}"
+              data-sc-before-img
+            >
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'pdp-sc-photo pdp-sc-placeholder' }}
+          {%- endif -%}
+          <span class="pdp-sc-badge pdp-sc-badge--before">{{ section.settings.before_label | default: 'Bare' | escape }}</span>
+        </div>
+
+        {%- comment -%} Divider line + draggable square handle {%- endcomment -%}
+        <div class="pdp-sc-divider" data-sc-divider aria-hidden="true"></div>
+
+        <button
+          type="button"
+          class="pdp-sc-handle"
+          data-sc-handle
+          role="slider"
+          aria-label="Drag to compare bare skin and silver"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="{{ start_pos }}"
+        >
+          <span class="pdp-sc-handle-bars" aria-hidden="true">|||</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initSilverCompare(root) {
+      if (!root || root.dataset.scInitialized === 'true') return;
+      root.dataset.scInitialized = 'true';
+
+      const stage = root.querySelector('[data-sc-stage]');
+      const handle = root.querySelector('[data-sc-handle]');
+      const beforeImg = root.querySelector('[data-sc-before-img]');
+      const afterImg = root.querySelector('[data-sc-after-img]');
+      const tabs = Array.from(root.querySelectorAll('[data-sc-tab]'));
+
+      if (!stage || !handle) return;
+
+      let isDragging = false;
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function setPosition(percent) {
+        const pct = Math.round(clamp(percent, 2, 98) * 10) / 10;
+        stage.style.setProperty('--sc-pos', pct + '%');
+        handle.setAttribute('aria-valuenow', Math.round(pct));
+      }
+
+      function updateFromClientX(clientX) {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setPosition(pct);
+      }
+
+      function onPointerDown(e) {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true;
+        stage.classList.add('is-dragging');
+        if (handle.setPointerCapture && e.pointerId !== undefined) {
+          try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        updateFromClientX(e.clientX);
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        updateFromClientX(e.clientX);
+      }
+
+      function onPointerUp(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        stage.classList.remove('is-dragging');
+        if (handle.releasePointerCapture && e.pointerId !== undefined) {
+          try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      }
+
+      handle.addEventListener('pointerdown', onPointerDown);
+      stage.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerUp);
+
+      handle.addEventListener('keydown', function (e) {
+        const current = parseFloat(handle.getAttribute('aria-valuenow')) || 50;
+        const step = e.shiftKey ? 10 : 4;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setPosition(current - step);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setPosition(current + step);
+        }
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+
+          const bSrc = tab.getAttribute('data-before-src');
+          const bSrcset = tab.getAttribute('data-before-srcset');
+          const bAlt = tab.getAttribute('data-before-alt');
+          const aSrc = tab.getAttribute('data-after-src');
+          const aSrcset = tab.getAttribute('data-after-srcset');
+          const aAlt = tab.getAttribute('data-after-alt');
+
+          if (beforeImg && bSrc) {
+            beforeImg.src = bSrc;
+            if (bSrcset) beforeImg.srcset = bSrcset;
+            if (bAlt) beforeImg.alt = bAlt;
+          }
+          if (afterImg && aSrc) {
+            afterImg.src = aSrc;
+            if (aSrcset) afterImg.srcset = aSrcset;
+            if (aAlt) afterImg.alt = aAlt;
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-silver-compare]').forEach(initSilverCompare);
+
+    document.addEventListener('shopify:section:load', function (event) {
+      const target = event.target.matches('[data-silver-compare]')
+        ? event.target
+        : event.target.querySelector('[data-silver-compare]');
+      if (target) initSilverCompare(target);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "PDP Silver Comparison",
+  "tag": "div",
+  "class": "section-pdp-silver-comparison",
+  "templates": ["product"],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "WORN ON YOU"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Plain skin, <em>engraved silver</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Press the square and drag it across the photo to see the same look before and after the silver: the pendant, the rings and the kada. Hand-engraved 925 silver, made to be worn every day."
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Left / before tag",
+      "default": "Bare"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "Right / after tag",
+      "default": "In silver"
+    },
+    {
+      "type": "range",
+      "id": "initial_position",
+      "min": 10,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "label": "Initial divider position",
+      "default": 54
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look preset",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Women"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumb_image",
+          "label": "Thumbnail image"
+        },
+        {
+          "type": "image_picker",
+          "id": "before_image",
+          "label": "Before image (without silver)"
+        },
+        {
+          "type": "image_picker",
+          "id": "after_image",
+          "label": "After image (in silver)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP Silver Comparison",
+      "blocks": [
+        {
+          "type": "look",
+          "settings": { "label": "Women" }
+        },
+        {
+          "type": "look",
+          "settings": { "label": "Men" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
