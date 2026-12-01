@@ -237,3 +237,5 @@ if (initialVariant) {
   document.addEventListener('shopify:section:load', (e) => initAll(e.target));
   if (document.readyState !== 'loading') initAll();
 })();
+
+
