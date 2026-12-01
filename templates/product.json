@@ -56,6 +56,70 @@
         "together_heading": "Worn together"
       }
     },
+    "custom_product_details_eXjYeL": {
+      "type": "custom-product-details",
+      "blocks": {
+        "spec_PBGEnz": {
+          "type": "spec",
+          "settings": {
+            "label": "Finish",
+            "metafield": "custom.finish",
+            "value": "Oxidised,anti-tarnish"
+          }
+        },
+        "spec_X3g4yk": {
+          "type": "spec",
+          "settings": {
+            "label": "Stone",
+            "metafield": "custom.stone",
+            "value": "None"
+          }
+        },
+        "spec_6iiJnQ": {
+          "type": "spec",
+          "settings": {
+            "label": "Weight",
+            "metafield": "custom.weight",
+            "value": "About 28g"
+          }
+        },
+        "spec_BDKV7n": {
+          "type": "spec",
+          "settings": {
+            "label": "Closure",
+            "metafield": "custom.closure",
+            "value": "open cuff,adjustable"
+          }
+        },
+        "spec_NbiWaw": {
+          "type": "spec",
+          "settings": {
+            "label": "Metal",
+            "metafield": "custom.metal",
+            "value": "925 sterling silver"
+          }
+        }
+      },
+      "block_order": [
+        "spec_PBGEnz",
+        "spec_X3g4yk",
+        "spec_6iiJnQ",
+        "spec_BDKV7n",
+        "spec_NbiWaw"
+      ],
+      "name": "Custom Product Details",
+      "settings": {
+        "heading": "In Detail",
+        "pad_top": 64,
+        "pad_bottom": 64,
+        "show_description": true,
+        "description_title": "Description",
+        "details_title": "Details",
+        "show_care": true,
+        "care_title": "Care",
+        "care_fallback": "Store in the pouch provided. Keep away from perfume and water. Wipe with a soft cloth after wearing. Nickel-free, hallmarked 925."
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -159,86 +223,13 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
-    },
-    "custom_product_details_eXjYeL": {
-      "type": "custom-product-details",
-      "blocks": {
-        "spec_GKEhrL": {
-          "type": "spec",
-          "settings": {
-            "label": "Metal",
-            "metafield": "custom.metal",
-            "value": ""
-          }
-        },
-        "spec_bi8yib": {
-          "type": "spec",
-          "settings": {
-            "label": "Stone",
-            "metafield": "custom.stone",
-            "value": ""
-          }
-        },
-        "spec_H7C9Ch": {
-          "type": "spec",
-          "settings": {
-            "label": "Closure",
-            "metafield": "custom.closure",
-            "value": ""
-          }
-        },
-        "spec_gJEgiF": {
-          "type": "spec",
-          "settings": {
-            "label": "Width",
-            "metafield": "custom.width",
-            "value": ""
-          }
-        },
-        "spec_dPExBC": {
-          "type": "spec",
-          "settings": {
-            "label": "Weight",
-            "metafield": "custom.weight",
-            "value": ""
-          }
-        },
-        "spec_mc8iqT": {
-          "type": "spec",
-          "settings": {
-            "label": "Finish",
-            "metafield": "custom.finish",
-            "value": ""
-          }
-        }
-      },
-      "block_order": [
-        "spec_GKEhrL",
-        "spec_bi8yib",
-        "spec_H7C9Ch",
-        "spec_gJEgiF",
-        "spec_dPExBC",
-        "spec_mc8iqT"
-      ],
-      "name": "Custom Product Details",
-      "settings": {
-        "heading": "In Detail",
-        "pad_top": 64,
-        "pad_bottom": 64,
-        "show_description": true,
-        "description_title": "Description",
-        "details_title": "Details",
-        "show_care": true,
-        "care_title": "Care",
-        "care_fallback": ""
-      }
     }
   },
   "order": [
     "custom_main_product_gHdzpX",
+    "custom_product_details_eXjYeL",
     "main",
     "disclosures",
-    "related-products",
-    "custom_product_details_eXjYeL"
+    "related-products"
   ]
 }
