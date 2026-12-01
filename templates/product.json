@@ -273,19 +273,9 @@
         "padding_bottom": 12
       }
     },
-    "disclosures": {
-      "type": "disclosures",
-      "settings": {
-        "heading": "Disclosures",
-        "heading_size": "h2",
-        "open_by_default": false,
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
-    },
     "related-products": {
       "type": "related-products",
+      "disabled": true,
       "settings": {
         "heading": "You may also like",
         "heading_size": "h2",
@@ -301,6 +291,16 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "custom_discover_more_section_jgeyde": {
+      "type": "custom-discover-more-section",
+      "name": "Discover More",
+      "settings": {
+        "heading": "DISCOVER MORE",
+        "recommendation_intent": "related",
+        "products_limit": 8,
+        "collection": ""
+      }
     }
   },
   "order": [
@@ -309,7 +309,7 @@
     "custom_pdp_craft_banner_DYzKdm",
     "custom_pdp_silver_comparision_ryyk8t",
     "main",
-    "disclosures",
-    "related-products"
+    "related-products",
+    "custom_discover_more_section_jgeyde"
   ]
 }
