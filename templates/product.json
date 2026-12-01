@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "custom_main_product_gHdzpX": {
@@ -153,6 +162,42 @@
         "heading": "Cut, engraved and finished\nby one pair of hands."
       }
     },
+    "custom_pdp_silver_comparision_ryyk8t": {
+      "type": "custom-pdp-silver-comparision",
+      "blocks": {
+        "look_kcE3pf": {
+          "type": "look",
+          "settings": {
+            "label": "Women",
+            "thumb_image": "shopify://shop_images/Screenshot_2026-12-01_171139.png",
+            "before_image": "shopify://shop_images/Screenshot_2026-12-01_171119.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-01_171139.png"
+          }
+        },
+        "look_RUcHKi": {
+          "type": "look",
+          "settings": {
+            "label": "Men",
+            "thumb_image": "shopify://shop_images/Screenshot_2026-12-01_171158.png",
+            "before_image": "shopify://shop_images/Screenshot_2026-12-01_171220.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-01_171158.png"
+          }
+        }
+      },
+      "block_order": [
+        "look_kcE3pf",
+        "look_RUcHKi"
+      ],
+      "name": "PDP Silver Comparison",
+      "settings": {
+        "eyebrow": "WORN ON YOU",
+        "heading": "Plain skin, <em>engraved silver</em>",
+        "description": "Press the square and drag it across the photo to see the same look before and after the silver: the pendant, the rings and the kada. Hand-engraved 925 silver, made to be worn every day.",
+        "before_label": "Bare",
+        "after_label": "In silver",
+        "initial_position": 54
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -256,51 +301,15 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
-    },
-    "custom_pdp_silver_comparision_ryyk8t": {
-      "type": "custom-pdp-silver-comparision",
-      "blocks": {
-        "look_kcE3pf": {
-          "type": "look",
-          "settings": {
-            "label": "Women",
-            "thumb_image": "shopify://shop_images/Screenshot_2026-12-01_171139.png",
-            "before_image": "shopify://shop_images/Screenshot_2026-12-01_171119.png",
-            "after_image": "shopify://shop_images/Screenshot_2026-12-01_171139.png"
-          }
-        },
-        "look_RUcHKi": {
-          "type": "look",
-          "settings": {
-            "label": "Men",
-            "thumb_image": "shopify://shop_images/Screenshot_2026-12-01_171158.png",
-            "before_image": "shopify://shop_images/Screenshot_2026-12-01_171220.png",
-            "after_image": "shopify://shop_images/Screenshot_2026-12-01_171158.png"
-          }
-        }
-      },
-      "block_order": [
-        "look_kcE3pf",
-        "look_RUcHKi"
-      ],
-      "name": "PDP Silver Comparison",
-      "settings": {
-        "eyebrow": "WORN ON YOU",
-        "heading": "Plain skin, <em>engraved silver</em>",
-        "description": "Press the square and drag it across the photo to see the same look before and after the silver: the pendant, the rings and the kada. Hand-engraved 925 silver, made to be worn every day.",
-        "before_label": "Bare",
-        "after_label": "In silver",
-        "initial_position": 54
-      }
     }
   },
   "order": [
     "custom_main_product_gHdzpX",
     "custom_product_details_eXjYeL",
     "custom_pdp_craft_banner_DYzKdm",
+    "custom_pdp_silver_comparision_ryyk8t",
     "main",
     "disclosures",
-    "related-products",
-    "custom_pdp_silver_comparision_ryyk8t"
+    "related-products"
   ]
 }
