@@ -1,4 +1,3 @@
-
 {
   "sections": {
     "custom_main_product_gHdzpX": {
@@ -215,11 +214,54 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "custom_pdp_craft_banner_DYzKdm": {
+      "type": "custom-pdp-craft-banner",
+      "blocks": {
+        "usp_item_7kCJCi": {
+          "type": "usp_item",
+          "settings": {
+            "text": "PRIVATE OFFERS"
+          }
+        },
+        "usp_item_9GDrMh": {
+          "type": "usp_item",
+          "settings": {
+            "text": "FREE INSURED SHIPPING"
+          }
+        },
+        "usp_item_tF6tYF": {
+          "type": "usp_item",
+          "settings": {
+            "text": "7-DAY EXCHANGE"
+          }
+        },
+        "usp_item_UHiBkL": {
+          "type": "usp_item",
+          "settings": {
+            "text": "SET OF THREE FROM ₹899"
+          }
+        }
+      },
+      "block_order": [
+        "usp_item_7kCJCi",
+        "usp_item_9GDrMh",
+        "usp_item_tF6tYF",
+        "usp_item_UHiBkL"
+      ],
+      "name": "PDP Craft Banner",
+      "settings": {
+        "desktop_image": "shopify://shop_images/lifestyleimage.jpg",
+        "mobile_image": "shopify://shop_images/lifestyleimage.jpg",
+        "eyebrow": "THE CRAFT",
+        "heading": "Cut, engraved and finished\nby one pair of hands."
+      }
     }
   },
   "order": [
     "custom_main_product_gHdzpX",
     "custom_product_details_eXjYeL",
+    "custom_pdp_craft_banner_DYzKdm",
     "main",
     "disclosures",
     "related-products"
