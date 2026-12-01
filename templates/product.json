@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "custom_main_product_gHdzpX": {
@@ -111,6 +120,48 @@
         "care_fallback": "Store in the pouch provided. Keep away from perfume and water. Wipe with a soft cloth after wearing. Nickel-free, hallmarked 925."
       }
     },
+    "custom_pdp_craft_banner_DYzKdm": {
+      "type": "custom-pdp-craft-banner",
+      "blocks": {
+        "usp_item_7kCJCi": {
+          "type": "usp_item",
+          "settings": {
+            "text": "PRIVATE OFFERS"
+          }
+        },
+        "usp_item_9GDrMh": {
+          "type": "usp_item",
+          "settings": {
+            "text": "FREE INSURED SHIPPING"
+          }
+        },
+        "usp_item_tF6tYF": {
+          "type": "usp_item",
+          "settings": {
+            "text": "7-DAY EXCHANGE"
+          }
+        },
+        "usp_item_UHiBkL": {
+          "type": "usp_item",
+          "settings": {
+            "text": "SET OF THREE FROM ₹899"
+          }
+        }
+      },
+      "block_order": [
+        "usp_item_7kCJCi",
+        "usp_item_9GDrMh",
+        "usp_item_tF6tYF",
+        "usp_item_UHiBkL"
+      ],
+      "name": "PDP Craft Banner",
+      "settings": {
+        "desktop_image": "shopify://shop_images/lifestyleimage.jpg",
+        "mobile_image": "shopify://shop_images/lifestyleimage.jpg",
+        "eyebrow": "THE CRAFT",
+        "heading": "Cut, engraved and finished\nby one pair of hands."
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -215,46 +266,40 @@
         "padding_bottom": 28
       }
     },
-    "custom_pdp_craft_banner_DYzKdm": {
-      "type": "custom-pdp-craft-banner",
+    "custom_pdp_silver_comparision_ryyk8t": {
+      "type": "custom-pdp-silver-comparision",
       "blocks": {
-        "usp_item_7kCJCi": {
-          "type": "usp_item",
+        "look_kcE3pf": {
+          "type": "look",
           "settings": {
-            "text": "PRIVATE OFFERS"
+            "label": "Women",
+            "thumb_image": "shopify://shop_images/Screenshot_2026-12-01_171139.png",
+            "before_image": "shopify://shop_images/Screenshot_2026-12-01_171119.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-01_171139.png"
           }
         },
-        "usp_item_9GDrMh": {
-          "type": "usp_item",
+        "look_RUcHKi": {
+          "type": "look",
           "settings": {
-            "text": "FREE INSURED SHIPPING"
-          }
-        },
-        "usp_item_tF6tYF": {
-          "type": "usp_item",
-          "settings": {
-            "text": "7-DAY EXCHANGE"
-          }
-        },
-        "usp_item_UHiBkL": {
-          "type": "usp_item",
-          "settings": {
-            "text": "SET OF THREE FROM ₹899"
+            "label": "Men",
+            "thumb_image": "shopify://shop_images/Screenshot_2026-12-01_171158.png",
+            "before_image": "shopify://shop_images/Screenshot_2026-12-01_171220.png",
+            "after_image": "shopify://shop_images/Screenshot_2026-12-01_171158.png"
           }
         }
       },
       "block_order": [
-        "usp_item_7kCJCi",
-        "usp_item_9GDrMh",
-        "usp_item_tF6tYF",
-        "usp_item_UHiBkL"
+        "look_kcE3pf",
+        "look_RUcHKi"
       ],
-      "name": "PDP Craft Banner",
+      "name": "PDP Silver Comparison",
       "settings": {
-        "desktop_image": "shopify://shop_images/lifestyleimage.jpg",
-        "mobile_image": "shopify://shop_images/lifestyleimage.jpg",
-        "eyebrow": "THE CRAFT",
-        "heading": "Cut, engraved and finished\nby one pair of hands."
+        "eyebrow": "WORN ON YOU",
+        "heading": "Plain skin, <em>engraved silver</em>",
+        "description": "Press the square and drag it across the photo to see the same look before and after the silver: the pendant, the rings and the kada. Hand-engraved 925 silver, made to be worn every day.",
+        "before_label": "Bare",
+        "after_label": "In silver",
+        "initial_position": 54
       }
     }
   },
@@ -264,6 +309,7 @@
     "custom_pdp_craft_banner_DYzKdm",
     "main",
     "disclosures",
-    "related-products"
+    "related-products",
+    "custom_pdp_silver_comparision_ryyk8t"
   ]
 }
