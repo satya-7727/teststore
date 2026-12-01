@@ -9,6 +9,53 @@
  */
 {
   "sections": {
+    "custom_main_product_gHdzpX": {
+      "type": "custom-main-product",
+      "blocks": {
+        "trust_DTGxwA": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Ships in 24hrs"
+          }
+        },
+        "trust_HQHkFM": {
+          "type": "trust",
+          "settings": {
+            "icon": "exchange",
+            "text": "7-day exchange"
+          }
+        },
+        "trust_FYT3Ji": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "text": "Anti-tarnish"
+          }
+        }
+      },
+      "block_order": [
+        "trust_DTGxwA",
+        "trust_HQHkFM",
+        "trust_FYT3Ji"
+      ],
+      "name": "Custom Main Product",
+      "settings": {
+        "show_breadcrumb": true,
+        "show_sticky": true,
+        "fallback_short_desc": "",
+        "atc_label": "Add to cart",
+        "sold_out_text": "Sold out",
+        "in_stock_text": "In stock · Ready to be shipped",
+        "size_guide_url": "",
+        "size_guide_label": "Find my size",
+        "show_buy_now": true,
+        "buy_now_label": "Buy now",
+        "show_payment_icons": true,
+        "payment_heading": "We accept",
+        "together_heading": "Worn together"
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -113,51 +160,77 @@
         "padding_bottom": 28
       }
     },
-    "custom_main_product_gHdzpX": {
-      "type": "custom-main-product",
+    "custom_product_details_eXjYeL": {
+      "type": "custom-product-details",
       "blocks": {
-        "trust_DTGxwA": {
-          "type": "trust",
+        "spec_GKEhrL": {
+          "type": "spec",
           "settings": {
-            "icon": "truck",
-            "text": "Ships in 24hrs"
+            "label": "Metal",
+            "metafield": "custom.metal",
+            "value": ""
           }
         },
-        "trust_HQHkFM": {
-          "type": "trust",
+        "spec_bi8yib": {
+          "type": "spec",
           "settings": {
-            "icon": "exchange",
-            "text": "7-day exchange"
+            "label": "Stone",
+            "metafield": "custom.stone",
+            "value": ""
           }
         },
-        "trust_FYT3Ji": {
-          "type": "trust",
+        "spec_H7C9Ch": {
+          "type": "spec",
           "settings": {
-            "icon": "shield",
-            "text": "Anti-tarnish"
+            "label": "Closure",
+            "metafield": "custom.closure",
+            "value": ""
+          }
+        },
+        "spec_gJEgiF": {
+          "type": "spec",
+          "settings": {
+            "label": "Width",
+            "metafield": "custom.width",
+            "value": ""
+          }
+        },
+        "spec_dPExBC": {
+          "type": "spec",
+          "settings": {
+            "label": "Weight",
+            "metafield": "custom.weight",
+            "value": ""
+          }
+        },
+        "spec_mc8iqT": {
+          "type": "spec",
+          "settings": {
+            "label": "Finish",
+            "metafield": "custom.finish",
+            "value": ""
           }
         }
       },
       "block_order": [
-        "trust_DTGxwA",
-        "trust_HQHkFM",
-        "trust_FYT3Ji"
+        "spec_GKEhrL",
+        "spec_bi8yib",
+        "spec_H7C9Ch",
+        "spec_gJEgiF",
+        "spec_dPExBC",
+        "spec_mc8iqT"
       ],
-      "name": "Custom Main Product",
+      "name": "Custom Product Details",
       "settings": {
-        "show_breadcrumb": true,
-        "show_sticky": true,
-        "fallback_short_desc": "",
-        "atc_label": "Add to cart",
-        "sold_out_text": "Sold out",
-        "in_stock_text": "In stock · Ready to be shipped",
-        "size_guide_url": "",
-        "size_guide_label": "Find my size",
-        "show_buy_now": true,
-        "buy_now_label": "Buy now",
-        "show_payment_icons": true,
-        "payment_heading": "We accept",
-        "together_heading": "Worn together"
+        "heading": "In Detail",
+        "pad_top": 64,
+        "pad_bottom": 64,
+        "show_description": true,
+        "description_title": "Description",
+        "details_title": "Details",
+        "show_care": true,
+        "care_title": "Care",
+        "care_fallback": ""
       }
     }
   },
@@ -165,6 +238,7 @@
     "custom_main_product_gHdzpX",
     "main",
     "disclosures",
-    "related-products"
+    "related-products",
+    "custom_product_details_eXjYeL"
   ]
 }
