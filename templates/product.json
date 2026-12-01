@@ -67,6 +67,7 @@
         "buy_buttons",
         "share"
       ],
+      "disabled": true,
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
@@ -111,9 +112,57 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "custom_main_product_gHdzpX": {
+      "type": "custom-main-product",
+      "blocks": {
+        "trust_DTGxwA": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Ships in 24hrs"
+          }
+        },
+        "trust_HQHkFM": {
+          "type": "trust",
+          "settings": {
+            "icon": "exchange",
+            "text": "7-day exchange"
+          }
+        },
+        "trust_FYT3Ji": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "text": "Anti-tarnish"
+          }
+        }
+      },
+      "block_order": [
+        "trust_DTGxwA",
+        "trust_HQHkFM",
+        "trust_FYT3Ji"
+      ],
+      "name": "Custom Main Product",
+      "settings": {
+        "show_breadcrumb": true,
+        "show_sticky": true,
+        "fallback_short_desc": "",
+        "atc_label": "Add to cart",
+        "sold_out_text": "Sold out",
+        "in_stock_text": "In stock · Ready to be shipped",
+        "size_guide_url": "",
+        "size_guide_label": "Find my size",
+        "show_buy_now": true,
+        "buy_now_label": "Buy now",
+        "show_payment_icons": true,
+        "payment_heading": "We accept",
+        "together_heading": "Worn together"
+      }
     }
   },
   "order": [
+    "custom_main_product_gHdzpX",
     "main",
     "disclosures",
     "related-products"
