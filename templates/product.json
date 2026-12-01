@@ -1,6 +1,117 @@
 
 {
   "sections": {
+    "custom_main_product_gHdzpX": {
+      "type": "custom-main-product",
+      "blocks": {
+        "trust_DTGxwA": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Ships in 24hrs"
+          }
+        },
+        "trust_HQHkFM": {
+          "type": "trust",
+          "settings": {
+            "icon": "exchange",
+            "text": "7-day exchange"
+          }
+        },
+        "trust_FYT3Ji": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "text": "Anti-tarnish"
+          }
+        }
+      },
+      "block_order": [
+        "trust_DTGxwA",
+        "trust_HQHkFM",
+        "trust_FYT3Ji"
+      ],
+      "name": "Custom Main Product",
+      "settings": {
+        "show_breadcrumb": true,
+        "show_sticky": true,
+        "fallback_short_desc": "A hand-engraved silver kada made to be worn every day. Each pattern is cut by hand, so no two pieces are the same.",
+        "atc_label": "Add to cart",
+        "sold_out_text": "Sold out",
+        "in_stock_text": "In stock · Ready to be shipped",
+        "size_guide_url": "",
+        "size_guide_label": "Find my size",
+        "show_buy_now": true,
+        "buy_now_label": "Buy now",
+        "show_payment_icons": true,
+        "payment_heading": "We accept",
+        "together_heading": "Worn together"
+      }
+    },
+    "custom_product_details_eXjYeL": {
+      "type": "custom-product-details",
+      "blocks": {
+        "spec_PBGEnz": {
+          "type": "spec",
+          "settings": {
+            "label": "Finish",
+            "metafield": "custom.finish",
+            "value": "Oxidised,anti-tarnish"
+          }
+        },
+        "spec_X3g4yk": {
+          "type": "spec",
+          "settings": {
+            "label": "Stone",
+            "metafield": "custom.stone",
+            "value": "None"
+          }
+        },
+        "spec_6iiJnQ": {
+          "type": "spec",
+          "settings": {
+            "label": "Weight",
+            "metafield": "custom.weight",
+            "value": "About 28g"
+          }
+        },
+        "spec_BDKV7n": {
+          "type": "spec",
+          "settings": {
+            "label": "Closure",
+            "metafield": "custom.closure",
+            "value": "open cuff,adjustable"
+          }
+        },
+        "spec_NbiWaw": {
+          "type": "spec",
+          "settings": {
+            "label": "Metal",
+            "metafield": "custom.metal",
+            "value": "925 sterling silver"
+          }
+        }
+      },
+      "block_order": [
+        "spec_PBGEnz",
+        "spec_X3g4yk",
+        "spec_6iiJnQ",
+        "spec_BDKV7n",
+        "spec_NbiWaw"
+      ],
+      "name": "Custom Product Details",
+      "settings": {
+        "heading": "In Detail",
+        "pad_top": 64,
+        "pad_bottom": 64,
+        "show_description": true,
+        "description_title": "Description",
+        "details_title": "Details",
+        "show_care": true,
+        "care_title": "Care",
+        "care_fallback": "Store in the pouch provided. Keep away from perfume and water. Wipe with a soft cloth after wearing. Nickel-free, hallmarked 925."
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -104,57 +215,11 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
-    },
-    "custom_main_product_gHdzpX": {
-      "type": "custom-main-product",
-      "blocks": {
-        "trust_DTGxwA": {
-          "type": "trust",
-          "settings": {
-            "icon": "truck",
-            "text": "Ships in 24hrs"
-          }
-        },
-        "trust_HQHkFM": {
-          "type": "trust",
-          "settings": {
-            "icon": "exchange",
-            "text": "7-day exchange"
-          }
-        },
-        "trust_FYT3Ji": {
-          "type": "trust",
-          "settings": {
-            "icon": "shield",
-            "text": "Anti-tarnish"
-          }
-        }
-      },
-      "block_order": [
-        "trust_DTGxwA",
-        "trust_HQHkFM",
-        "trust_FYT3Ji"
-      ],
-      "name": "Custom Main Product",
-      "settings": {
-        "show_breadcrumb": true,
-        "show_sticky": true,
-        "fallback_short_desc": "",
-        "atc_label": "Add to cart",
-        "sold_out_text": "Sold out",
-        "in_stock_text": "In stock · Ready to be shipped",
-        "size_guide_url": "",
-        "size_guide_label": "Find my size",
-        "show_buy_now": true,
-        "buy_now_label": "Buy now",
-        "show_payment_icons": true,
-        "payment_heading": "We accept",
-        "together_heading": "Worn together"
-      }
     }
   },
   "order": [
     "custom_main_product_gHdzpX",
+    "custom_product_details_eXjYeL",
     "main",
     "disclosures",
     "related-products"
